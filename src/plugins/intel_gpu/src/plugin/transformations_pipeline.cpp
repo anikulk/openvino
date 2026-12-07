@@ -87,6 +87,7 @@
 #include "plugin/transformations/clamp_fp16_output.hpp"
 #include "plugin/transformations/convert_convolution.hpp"
 #include "plugin/transformations/convert_fc_to_compressed.hpp"
+#include "plugin/transformations/integer_decompression_zero_point.hpp"
 #include "plugin/transformations/convert_gated_residual_scale_layout.hpp"
 #include "transformations/op_conversions/convert_grouped_matmul_to_compressed.hpp"
 #include "plugin/transformations/convert_matmul_to_fc.hpp"
@@ -1072,6 +1073,11 @@ void TransformationsPipeline::apply(std::shared_ptr<ov::Model> func) {
             ov::enable_constant_folding(node);
             ov::disable_keep_const_precision(node);
         }
+
+        // Integer zero points for u2/u4/u8 weights, so the compressed FullyConnected takes the fast path:
+        // half-integer (centered int2) zero points become ceil(z) plus a correction, float integral ones become u8.
+        manager.register_pass<ov::intel_gpu::ConvertHalfIntegerZeroPointToCorrection>();
+        manager.register_pass<ov::intel_gpu::NarrowDecompressionZeroPoint>();
 
         manager.register_pass<ov::pass::TransposeMatMul>();
 
