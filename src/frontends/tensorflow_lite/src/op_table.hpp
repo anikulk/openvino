@@ -42,6 +42,7 @@ TFL_OP_CONVERTER(softmax);
 TFL_OP_CONVERTER(stablehlo_compare);
 TFL_OP_CONVERTER(stablehlo_composite);
 TFL_OP_CONVERTER(stablehlo_scatter);
+TFL_OP_CONVERTER(stablehlo_sort);
 TFL_OP_CONVERTER(transpose_conv);
 TFL_OP_CONVERTER(unique);
 TFL_OP_CONVERTER(while_op);
