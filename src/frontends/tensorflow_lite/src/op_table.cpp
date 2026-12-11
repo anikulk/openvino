@@ -171,6 +171,7 @@ std::map<std::string, CreatorFunction> get_supported_ops() {
         {"SQUEEZE", DEQUANTIZE_INPUTS(translate_squeeze_op)},
         {"STABLEHLO_COMPARE", stablehlo_compare},
         {"STABLEHLO_COMPOSITE", stablehlo_composite},
+        {"STABLEHLO_REDUCE_WINDOW", DEQUANTIZE_INPUTS(stablehlo_reduce_window)},
         {"STABLEHLO_SCATTER", DEQUANTIZE_INPUTS(stablehlo_scatter)},
         {"STABLEHLO_SORT", DEQUANTIZE_INPUTS(stablehlo_sort)},
         {"STRIDED_SLICE", DEQUANTIZE_INPUTS(translate_strided_slice_op)},
