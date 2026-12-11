@@ -27,6 +27,7 @@ set(TENSORFLOW_LITE_FRONTEND_SRCS
     ${CMAKE_CURRENT_LIST_DIR}/src/op/softmax.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/op/stablehlo_compare.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/op/stablehlo_composite.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/op/stablehlo_reduce_window.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/op/stablehlo_scatter.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/op/stablehlo_sort.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/op/transpose_conv.cpp
