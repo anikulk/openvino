@@ -72,6 +72,7 @@ ov::element::Type ov::frontend::tensorflow_lite::get_ov_type(const tflite::Tenso
     static const std::map<tflite::TensorType, ov::element::Type> type_map{
         {tflite::TensorType_FLOAT32, element::f32},
         {tflite::TensorType_FLOAT16, element::f16},
+        {tflite::TensorType_BFLOAT16, element::bf16},
         {tflite::TensorType_INT32, element::i32},
         {tflite::TensorType_UINT8, element::u8},
         {tflite::TensorType_INT64, element::i64},
@@ -135,7 +136,7 @@ void ov::frontend::tensorflow_lite::apply_quantization(ov::Output<ov::Node>& out
 void ov::frontend::tensorflow_lite::dequantize_inputs(OutputVector& deq_inputs,
                                                       const std::shared_ptr<DecoderBase>& decoder) {
     // Dequantization is performed in floating point. Most TFLite models compute in f32, but fully
-    // float16 models keep activations and dequantized weights in f16. Derive the dequantization type
+    // float16/bfloat16 models keep activations and dequantized weights in f16/bf16. Derive the dequantization type
     // from the operation's float output type so operands stay consistent, falling back to f32.
     auto dequantized_type = element::f32;
     auto op_decoder = std::dynamic_pointer_cast<DecoderBaseOperation>(decoder);

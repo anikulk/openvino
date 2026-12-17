@@ -196,7 +196,7 @@ pass::TFLQuantizeReplacer::TFLQuantizeReplacer() {
 
         if (is_constant) {
             // Dequantize constant weights directly into the requested floating type (f32 for typical
-            // models, f16 for fully float16 models) so the produced constant matches the consuming op.
+            // models, f16/bf16 for fully float16/bfloat16 models) so the produced constant matches the consuming op.
             const auto deq_type = out_type.is_real() ? out_type : element::f32;
             const auto& const_scale = v0::Constant::create(deq_type, scale_shape, scale);
             fuse_zp_to_weights(output, zp, zp_shape);
